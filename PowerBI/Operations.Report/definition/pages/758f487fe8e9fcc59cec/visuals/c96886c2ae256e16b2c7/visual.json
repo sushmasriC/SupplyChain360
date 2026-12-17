@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "c96886c2ae256e16b2c7",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "width": 612,
+    "height": 332,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stock"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "stock.city"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stock"
+                    }
+                  },
+                  "Property": "Latest units"
+                }
+              },
+              "queryRef": "stock.Latest units"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

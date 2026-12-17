@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: supplychain-360
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: SEED
+        value: "1"

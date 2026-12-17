@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "96c34a0719eb565c268a",
+  "position": {
+    "x": 652,
+    "y": 16,
+    "width": 612,
+    "height": 332,
+    "z": 1,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "runs"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "runs.source"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "runs"
+                    }
+                  },
+                  "Property": "Invalid"
+                }
+              },
+              "queryRef": "runs.Invalid"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

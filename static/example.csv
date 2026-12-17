@@ -1,0 +1,2 @@
+order_id,day,warehouse,supplier,product,customer,qty,price,delay,freight
+TRAIN-001,2026-12-17,1,2,3,4,5,900,0,60

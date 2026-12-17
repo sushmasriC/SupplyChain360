@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "e4dedf7faea20461e345",
+  "position": {
+    "x": 652,
+    "y": 372,
+    "width": 612,
+    "height": 332,
+    "z": 3,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stock"
+                    }
+                  },
+                  "Property": "day"
+                }
+              },
+              "queryRef": "stock.day"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stock"
+                    }
+                  },
+                  "Property": "Stock history"
+                }
+              },
+              "queryRef": "stock.Stock history"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

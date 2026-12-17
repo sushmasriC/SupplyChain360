@@ -1,0 +1,243 @@
+{
+  "name": "Operations",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "tables": [
+      {
+        "name": "sales",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id"
+          },
+          {
+            "name": "day",
+            "dataType": "string",
+            "sourceColumn": "day"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region"
+          },
+          {
+            "name": "vendor",
+            "dataType": "string",
+            "sourceColumn": "vendor"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment"
+          },
+          {
+            "name": "qty",
+            "dataType": "int64",
+            "sourceColumn": "qty"
+          },
+          {
+            "name": "revenue",
+            "dataType": "int64",
+            "sourceColumn": "revenue"
+          },
+          {
+            "name": "profit",
+            "dataType": "int64",
+            "sourceColumn": "profit"
+          },
+          {
+            "name": "delay",
+            "dataType": "int64",
+            "sourceColumn": "delay"
+          },
+          {
+            "name": "freight",
+            "dataType": "int64",
+            "sourceColumn": "freight"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"C:/SupplyChain360/data/bi/sales.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]), Typed = Table.TransformColumnTypes(Headers,{{\"order_id\", type text},{\"day\", type text},{\"city\", type text},{\"region\", type text},{\"vendor\", type text},{\"name\", type text},{\"category\", type text},{\"segment\", type text},{\"qty\", Int64.Type},{\"revenue\", Int64.Type},{\"profit\", Int64.Type},{\"delay\", Int64.Type},{\"freight\", Int64.Type}},\"en-US\") in Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Revenue",
+            "expression": "SUM(sales[revenue])"
+          },
+          {
+            "name": "Contribution",
+            "expression": "SUM(sales[profit])"
+          },
+          {
+            "name": "Late deliveries",
+            "expression": "COUNTROWS(FILTER(sales,sales[delay]>0))"
+          },
+          {
+            "name": "Freight cost",
+            "expression": "SUM(sales[freight])"
+          }
+        ]
+      },
+      {
+        "name": "stock",
+        "columns": [
+          {
+            "name": "day",
+            "dataType": "string",
+            "sourceColumn": "day"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category"
+          },
+          {
+            "name": "units",
+            "dataType": "int64",
+            "sourceColumn": "units"
+          },
+          {
+            "name": "valuation",
+            "dataType": "int64",
+            "sourceColumn": "valuation"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "stock",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"C:/SupplyChain360/data/bi/stock.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]), Typed = Table.TransformColumnTypes(Headers,{{\"day\", type text},{\"city\", type text},{\"name\", type text},{\"category\", type text},{\"units\", Int64.Type},{\"valuation\", Int64.Type},{\"state\", type text}},\"en-US\") in Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Latest units",
+            "expression": "CALCULATE(SUM(stock[units]),stock[day]=MAX(stock[day]))"
+          },
+          {
+            "name": "Latest value",
+            "expression": "CALCULATE(SUM(stock[valuation]),stock[day]=MAX(stock[day]))"
+          },
+          {
+            "name": "Latest positions",
+            "expression": "CALCULATE(COUNTROWS(stock),stock[day]=MAX(stock[day]))"
+          },
+          {
+            "name": "Stock history",
+            "expression": "SUM(stock[units])"
+          }
+        ]
+      },
+      {
+        "name": "runs",
+        "columns": [
+          {
+            "name": "started",
+            "dataType": "string",
+            "sourceColumn": "started"
+          },
+          {
+            "name": "source",
+            "dataType": "string",
+            "sourceColumn": "source"
+          },
+          {
+            "name": "loaded",
+            "dataType": "int64",
+            "sourceColumn": "loaded"
+          },
+          {
+            "name": "duplicates",
+            "dataType": "int64",
+            "sourceColumn": "duplicates"
+          },
+          {
+            "name": "rejected",
+            "dataType": "int64",
+            "sourceColumn": "rejected"
+          },
+          {
+            "name": "seconds",
+            "dataType": "double",
+            "sourceColumn": "seconds"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "runs",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"C:/SupplyChain360/data/bi/runs.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]), Typed = Table.TransformColumnTypes(Headers,{{\"started\", type text},{\"source\", type text},{\"loaded\", Int64.Type},{\"duplicates\", Int64.Type},{\"rejected\", Int64.Type},{\"seconds\", type number},{\"status\", type text}},\"en-US\") in Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Accepted",
+            "expression": "SUM(runs[loaded])"
+          },
+          {
+            "name": "Invalid",
+            "expression": "SUM(runs[rejected])"
+          },
+          {
+            "name": "Executions",
+            "expression": "COUNTROWS(runs)"
+          },
+          {
+            "name": "Elapsed seconds",
+            "expression": "SUM(runs[seconds])"
+          }
+        ]
+      }
+    ]
+  }
+}
