@@ -1,82 +1,533 @@
 # SupplyChain 360
-See MODULES.md for the HCLTech syllabus mapping and how to read the charts. For a clean upgrade stop the old app first and extract into a new directory. Do not copy the old .venv or data folders.
-### HCLTech Cloud Data Engineer training · Retail operations and business intelligence
 
-**Quick start on Windows** — Extract the ZIP, install Python 3.12 with Python on PATH, and double-click **start.bat**. Allow the first installation to finish. Keep the terminal open. Visit http://127.0.0.1:8080 if the browser opens early. Stop with Ctrl+C. First installation needs internet. Run from a fresh folder. A previously seeded database is never expanded automatically. The basic dashboard works offline after installation.
+### End-to-End Data Engineering & Business Intelligence Platform
 
-For macOS/Linux or a manual launch, open a terminal in this folder.
+SupplyChain 360 is a cloud-ready data engineering platform that transforms raw supply chain data into actionable business insights through automated ETL pipelines, dimensional data warehousing, scalable batch processing and interactive analytics.
 
-```sh
-python3 -m venv .venv
+## Live Demo
+
+- **Application:** [SupplyChain 360](https://supplychain-360.onrender.com)
+- **GitHub:** [Source Code](https://github.com/sushmasriC/SupplyChain360)
+
+> The application is hosted on Render's free tier. The first request after a period of inactivity may take longer to load.
+
+---
+
+## Problem Statement
+
+Retail and supply chain organizations generate large volumes of data from customer orders, warehouses, inventory systems, suppliers and shipment operations.
+
+When this data is distributed across multiple sources, organizations face challenges such as:
+
+- Inconsistent and duplicate records
+- Limited visibility into inventory levels
+- Difficulty monitoring supplier performance
+- Delayed and inefficient business reporting
+- Increased complexity in processing large datasets
+- Difficulty extracting meaningful business insights
+
+SupplyChain 360 addresses these challenges through a centralized data engineering and analytics platform.
+
+## Proposed Solution
+
+The platform integrates multiple data sources, performs automated data validation and transformation, stores structured data in a dimensional warehouse and provides interactive business intelligence dashboards.
+
+The system follows a batch ETL architecture with an additional PySpark processing workflow for scalable transformations and analytical data exports.
+
+---
+
+## Key Features
+
+### Operations Analytics
+
+- Revenue and contribution analysis
+- Order and shipment performance
+- Interactive sales trend visualization
+- Product category analysis
+- Warehouse-level performance comparison
+- Previous-period performance comparisons
+- Automated business summaries
+
+### Inventory Intelligence
+
+- Warehouse-wise inventory monitoring
+- Low-stock and surplus-stock identification
+- Inventory valuation
+- Demand-based stock coverage estimation
+- Product-level filtering
+- Inventory replenishment recommendations
+
+### Supplier Analytics
+
+- Supplier performance ranking
+- On-time delivery analysis
+- Delayed shipment monitoring
+- Average delivery delay calculation
+- Freight cost analysis
+- Warehouse-level supplier breakdown
+
+### Data Engineering Pipelines
+
+- CSV and JSON data ingestion
+- REST API integration
+- Batch ETL processing
+- Data validation and cleansing
+- Duplicate record prevention
+- Incremental data loading
+- Rejected record tracking
+- Pipeline execution monitoring
+- Data quality reporting
+
+### Ask 360 — Intelligent Analytics Assistant
+
+A natural-language analytics interface that allows users to explore warehouse data without manually writing SQL.
+
+Features include:
+
+- Natural-language analytical questions
+- Controlled SQL query selection
+- Human-readable business insights
+- Actionable recommendations
+- Interactive result charts
+- Detailed result tables
+- Expandable SQL query viewer
+- CSV result export
+- Optional Gemini integration
+
+Example questions:
+
+- Which warehouse has the lowest stock?
+- Which supplier has the highest average delivery delay?
+- Which supplier has the most late shipments?
+- Which city generates the highest revenue?
+- What was our revenue last month?
+- Which products sell the most units?
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[CSV / JSON / REST APIs / Synthetic Data] --> B[Python Data Ingestion]
+    B --> C[Raw Data Storage - JSON Lines]
+    C --> D[Validation and Transformation]
+    D --> E[Dimensional Data Warehouse - SQLite]
+
+    E --> F[SQL Analytics]
+    F --> G[Flask REST API]
+    G --> H[Interactive BI Dashboards]
+    G --> I[Ask 360 Analytics Assistant]
+
+    E --> J[Warehouse Snapshot Export]
+    J --> K[PySpark Batch Processing]
+    K --> L[Silver and Gold Parquet Layers]
+
+    J --> M[PostgreSQL Reporting Replica]
+    J --> N[Power BI Reports]
+    C --> O[MongoDB Integration]
+
+    L --> P[Optional AWS S3 Publishing]
+
+    H --> Q[Render Cloud Deployment]
+    I --> Q
+```
+
+---
+
+## Data Engineering Workflow
+
+| Stage | Process |
+|---|---|
+| Extraction | Collect data from files, APIs and synthetic sources |
+| Ingestion | Preserve source records in JSON Lines format |
+| Validation | Identify missing, invalid and duplicate records |
+| Transformation | Clean, standardize and structure business data |
+| Loading | Store validated records in fact and dimension tables |
+| Processing | Execute SQL analytics and PySpark batch transformations |
+| Visualization | Generate interactive dashboards and business reports |
+| Deployment | Serve the application through a cloud-hosted web service |
+
+---
+
+## Dataset Overview
+
+The platform automatically generates a synthetic retail dataset covering one year of business operations.
+
+| Entity | Approximate Volume |
+|---|---:|
+| Sales orders | 150,000+ |
+| Shipments | 150,000+ |
+| Inventory records | 131,400 |
+| Warehouses | 6 |
+| Suppliers | 8 |
+| Products | 60 |
+| Customer IDs | 500 |
+| Historical coverage | 365 days |
+
+The dataset represents warehouses across Hyderabad, Mumbai, Bengaluru, Delhi, Chennai and Pune.
+
+An additional benchmark generator supports one million orders and one million shipment records for larger-scale demonstrations.
+
+All data is synthetic. No real customer or confidential business information is used.
+
+---
+
+## Data Warehouse Design
+
+The project implements dimensional modelling using multiple fact tables and shared dimension tables.
+
+### Fact Tables
+
+| Table | Description |
+|---|---|
+| `fact_sales` | Order quantities and selling prices |
+| `fact_shipment` | Shipment delays and freight expenses |
+| `fact_inventory` | Daily warehouse inventory snapshots |
+
+### Dimension Tables
+
+| Table | Description |
+|---|---|
+| `dim_customer` | Customer information and segmentation |
+| `dim_product` | Product details and categories |
+| `dim_supplier` | Supplier information |
+| `dim_warehouse` | Warehouse and geographical information |
+| `dim_date` | Calendar attributes |
+| `product_history` | Historical product cost versions |
+
+### Data Warehousing Concepts
+
+- Dimensional modelling
+- Fact and dimension tables
+- Surrogate keys
+- Slowly Changing Dimensions — Types 1 and 2
+- Referential integrity
+- Indexing and query optimization
+- Reporting views
+- Materialized reporting marts in PostgreSQL
+- Data reconciliation
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Backend | Flask, Waitress |
+| Frontend | HTML, CSS, JavaScript |
+| Data Visualization | Apache ECharts |
+| Relational Database | SQLite, PostgreSQL |
+| NoSQL Integration | MongoDB |
+| Data Processing | Apache Spark, PySpark |
+| Data Analysis | Pandas, NumPy |
+| Storage Formats | CSV, JSON Lines, Apache Parquet |
+| Business Intelligence | Power BI |
+| Analytics Assistant | SQL Templates, Optional Gemini API |
+| Cloud Integration | AWS S3 |
+| Containerization | Docker |
+| Deployment | Render |
+| Version Control | Git, GitHub |
+| Testing | unittest, Playwright, mongomock |
+
+The main web application uses SQLite for lightweight deployment. PostgreSQL, MongoDB, PySpark, Power BI and AWS S3 integrations are available as separate workflows.
+
+---
+
+## About PySpark Processing
+
+The project includes a separate PySpark batch processing pipeline designed to demonstrate scalable data processing.
+
+The workflow performs:
+
+- Warehouse snapshot ingestion
+- DataFrame transformations
+- Duplicate removal
+- Fact and dimension joins
+- Spark SQL aggregations
+- Window functions
+- RDD-based revenue reconciliation
+- Partitioned Parquet generation
+
+### Storage Layers
+
+| Layer | Purpose |
+|---|---|
+| Bronze | Original source records preserved in JSON Lines |
+| Silver | Cleaned and transformed analytical records |
+| Gold | Aggregated business-ready analytical datasets |
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.12 recommended
+- Git
+- Java 17 for optional PySpark processing
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/sushmasriC/SupplyChain360.git
+cd SupplyChain360
+```
+
+### Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Activate on Linux or macOS:
+
+```bash
 source .venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+### Run the Application
+
+```bash
 python app.py
 ```
 
-On Windows use `python` and activate with `.venv\Scripts\activate.bat` in Command Prompt. The rest of the commands assume an activated environment.
+Open the application at:
 
-## Five-minute demo
+```text
+http://127.0.0.1:8080
+```
 
-1. Overview → Hyderabad → 7 days. Hover on chart points. Switch revenue to profit. Check that category and product totals reconcile. Export warehouse performance.
-2. Inventory → Reorder. Search for a city or product. Each row is one product at one warehouse. Below 25 units triggers reorder. Above 180 means surplus.
-3. Suppliers → compare the on-time rank, delayed shipment count and average delay including zero-delay shipments.
-4. Pipelines → Simulate next day. This advances the dataset clock, adds one daily stock snapshot and deliberately rejects one malformed row. Download the example CSV and import it twice. The second run skips the existing ID. The sample has a fixed date. Change it to the latest order date to include it in the current report window.
-5. Ask 360 → Lowest stock. Read the answer and recommended next step. Hover or click a chart bar to inspect and highlight a result row. Download the result CSV. Expand **View SQL query** to inspect or copy the read-only query. Try Supplier delays and Most late shipments to compare average delay and raw late counts. The assistant reports all warehouses independently of dashboard filters. The previous month is relative to the latest order date; stock refers to the latest inventory snapshot.
+Alternatively, Windows users can launch the project using:
 
-## Architecture & data dictionary
+```powershell
+.\start.bat
+```
 
-Python sources → immutable JSON Lines batches in data/raw → validation, deduplication and transaction in SQLite → sales and stock reporting views → Flask/Waitress dashboard. Optional snapshot jobs feed PySpark, PostgreSQL, MongoDB and Power BI. The web app reads SQLite. Explicitly republish downstream snapshots after changes. Use one application instance and a persistent local volume.
+The initial dataset and warehouse are generated automatically during the first execution.
 
-- Initial data is synthetic. There are 365 days, six Indian warehouses, eight vendors, 60 products and 500 customer IDs. Inventory is independently simulated. Ingesting an order does not decrement inventory. The application models completed shipments only. A true fulfillment rate needs open and cancelled orders.
-- fact_sales has one product per completed order. Revenue = quantity × selling price. Contribution = revenue − versioned unit cost × quantity − freight. INR amounts use whole rupees. fact_shipment stores one delay in days and one freight amount per order. fact_inventory is a daily snapshot, so avoid summing across dates.
-- dim_product name corrections overwrite the current label (Type 1). Updating cost creates dated versions in product_history (Type 2, daily granularity, exclusive end date). Same-day corrections replace that day's cost. Existing facts retain their surrogate key. dim_date, dim_customer, dim_supplier and dim_warehouse supply calendar, customer segment, vendor and geographic attributes.
-- Dashboard windows end on the maximum accepted order day. Duplicates use first-write-wins. Quality = loaded / (loaded + rejected) for the latest 50 runs. Raw records persist even when a load rolls back. Runs record completion UTC, duration, errors and counts. Rejection details live in rejects. Preserve both data/raw and warehouse.db for audits.
-- Inspect schema.sql for constraints, indexes and joins. postgres.sql adds a materialized daily mart and refresh procedure. The PostgreSQL target is a reporting replica without the SQLite triggers and constraints.
+No API key or external database is required to run the core application.
 
-## Inputs
+---
 
-CSV example in static/example.csv. Supply a header and UTF-8 records with these fields.
+## Optional Integrations
 
-| Field | Allowed values |
-|---|---|
-| order_id | Unique text up to 100 characters |
-| day | YYYY-MM-DD |
-| warehouse, supplier, product, customer | IDs 1–6, 1–8, 1–60, 1–500 respectively |
-| qty, price | Positive integers up to 10000 and 1000000 |
-| delay, freight | Nonnegative integers up to 365 and 1000000 |
+Install additional dependencies:
 
-Set **ORDERS_API** in the server environment to a trusted endpoint returning a JSON array with those fields. Use Sync API or run `python schedule.py` in a separate process for an immediate sync and subsequent 24-hour intervals. Keep API batches bounded. Use `SEED=0` on first startup to suppress demo orders. Reference dimensions stay seeded. Set SC_DATA to isolate datasets. No real business or customer data is included.
+```bash
+python -m pip install -r full.txt
+```
 
-## Optional integrations
+### Export Warehouse Snapshots
 
-Install `python -m pip install -r full.txt` in a Python 3.12 environment. Use Java 17 for Spark. Commands use environment variables. Only Docker Compose reads .env automatically.
+```bash
+python export.py
+```
 
-| Command | Result |
-|---|---|
-| python export.py | Refresh CSVs under data/bi |
-| spark-submit --master local[2] export.py --spark | Deduplicate, join, validate revenue via RDD, aggregate using Spark SQL and LAG, write monthly silver and daily gold Parquet. Use Linux or WSL for Spark. |
-| python export.py --postgres | Set PG_DSN to a dedicated PostgreSQL database URI. Replaces reporting tables in supply360 in a transaction. Requires CREATE privileges. |
-| python export.py --mongo | Set MONGO_URI. Upserts raw shipping events and indexes nested delays in supply360.tracking. |
-| python mongo_source.py | Loads supply360.inbox documents with the CSV fields and nested shipping.delay and shipping.freight. Unprocessed documents are reread. Unique order IDs prevent duplicates. |
-| streamlit run monitor.py --server.address 127.0.0.1 | Optional Pandas/NumPy run monitor and p95 latency. Keep this local. |
-| python powerbi.py | Generate Power BI Desktop project with machine-specific paths. Open PowerBI/Operations.pbip and refresh. Enable PBIP/PBIR support if required. Regeneration overwrites generated definitions, so copy custom reports first. |
-| python publish.py | After Spark export, use SC_BUCKET and AWS credentials with PutObject access to a private S3 bucket. Uploads reporting CSVs and Parquet under a UTC prefix. Only consume prefixes with _SUCCESS. Cloud charges may apply. |
-| python scale.py | Build a separate benchmark folder containing one million orders and one million shipments. Allow several GB of free space. Set SC_DATA to its absolute path before starting the app or exporting. |
+### Run PySpark Processing
 
-Power BI fallback if a Desktop version rejects the project format — import sales.csv, stock.csv and runs.csv from data/bi. Use the measures in Operations.SemanticModel/model.bim. The three report pages cover sales, inventory and runs. No binary PBIX is included.
+```bash
+spark-submit --master local[2] export.py --spark
+```
 
-**Gemini** — Set GEMINI_API_KEY and optionally GEMINI_MODEL before launch. The assistant restricts generated SQL to six exact templates, validates locally and sends the question and approved report choices for selection, then matching aggregate results for interpretation. Without a key or when selection fails, a keyword matcher uses the same reports. Check displayed results against any generated summary. Questions and aggregate data may leave your device when Gemini is configured.
+### Export to PostgreSQL
 
-## Deployment
+Configure the `PG_DSN` environment variable and execute:
 
-For a private demo, copy .env.example to .env and set a strong random APP_PASSWORD. Run `docker compose up --build -d`. Open http://127.0.0.1:8080 and use any username with the configured password. `docker compose down` preserves the named volume. The image contains the web app only.
+```bash
+python export.py --postgres
+```
 
-For a cloud VM with Docker Compose, copy this folder without secrets or local data, configure .env on the VM and run the same command. Access through an SSH tunnel with `ssh -L 8080:127.0.0.1:8080 user@your-vm`. Keep port 8080 private. For public access add TLS, individual authentication, role controls, rate limits and backups first. This is a shared training workspace with write access for anyone signed in. No multi-user isolation. Do not commit credentials, raw data or generated local BI paths. Coordinate snapshot jobs so they do not overlap.
+### MongoDB Integration
 
-## Verification
+Configure the `MONGO_URI` environment variable and execute:
 
-Run `python test_project.py` for sixteen local tests. Install mongomock for `python test_connectors.py` (mock API, Gemini and MongoDB). For UI tests install playwright, run `python -m playwright install chromium`, then `python browser_test.py`. The UI test routes Chromium requests through Flask's test client. Run tests in a fresh shell without production credentials. Tests use temporary data. No cloud account is needed. Ask 360 now uses deterministic business summaries, explicit scope, metric-switchable charts, full result tables, CSV export and a collapsible SQL viewer. Optional Gemini commentary is separate from the calculated answer.
+```bash
+python export.py --mongo
+```
 
-## Render portfolio deployment
+To ingest supported MongoDB inbox documents:
 
-See [DEPLOY_RENDER.md](DEPLOY_RENDER.md). The included render.yaml creates a free read-only portfolio web service. Local operation is unchanged. Public mode leaves the reports, chart interaction, SQL assistant and CSV export available and prevents unauthenticated write operations and paid LLM calls.
+```bash
+python mongo_source.py
+```
+
+### Power BI Integration
+
+```bash
+python powerbi.py
+```
+
+Open the generated Power BI project:
+
+```text
+PowerBI/Operations.pbip
+```
+
+The reporting dataset can also be imported manually from the generated CSV files.
+
+### Streamlit Pipeline Monitor
+
+```bash
+streamlit run monitor.py --server.address 127.0.0.1
+```
+
+### Large Dataset Benchmark
+
+```bash
+python scale.py
+```
+
+This generates a separate benchmark dataset containing one million orders and one million shipments.
+
+### AWS S3 Publishing
+
+Configure AWS credentials and the `SC_BUCKET` environment variable before running:
+
+```bash
+python publish.py
+```
+
+Cloud publishing may incur service charges.
+
+---
+
+## Project Structure
+
+```text
+SupplyChain360/
+│
+├── app.py                 # Flask application and REST endpoints
+├── pipeline.py            # Data ingestion, ETL and validation
+├── business_reports.py    # Analytical SQL reports and insights
+├── schema.sql             # Dimensional data warehouse schema
+├── postgres.sql           # PostgreSQL reporting mart
+├── export.py              # Spark and database exports
+├── mongo_source.py        # MongoDB data ingestion
+├── powerbi.py             # Power BI project generation
+├── monitor.py             # Pipeline monitoring
+├── schedule.py            # Scheduled API ingestion
+├── scale.py               # Large-scale dataset generator
+├── publish.py             # AWS S3 publishing
+│
+├── static/
+│   ├── index.html         # Application interface
+│   ├── ui.js              # Dashboard functionality
+│   ├── analytics.js       # Interactive visualizations
+│   ├── ask.js             # Analytics assistant interface
+│   └── example.csv        # Sample input file
+│
+├── PowerBI/               # Business intelligence report project
+├── data/                  # Automatically generated local data
+│
+├── test_project.py        # Core functionality tests
+├── test_connectors.py     # Mock integration tests
+├── browser_test.py        # Browser-based UI tests
+│
+├── requirements.txt       # Core dependencies
+├── full.txt               # Optional integration dependencies
+├── Dockerfile
+├── compose.yaml
+├── render.yaml
+├── DEPLOY_RENDER.md
+├── VERIFICATION.md
+└── README.md
+```
+
+---
+
+## Testing and Verification
+
+The project includes 18 automated tests covering:
+
+- Database initialization
+- Data ingestion and validation
+- Duplicate prevention
+- Dashboard metric accuracy
+- Revenue reconciliation
+- Slowly Changing Dimensions
+- Supplier analysis
+- Inventory calculations
+- SQL report functionality
+- Data export
+- Public access restrictions
+- Mock external integrations
+
+Run the tests:
+
+```bash
+python -m pip install mongomock
+python -m unittest -v
+```
+
+Browser testing is also available using Playwright:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python browser_test.py
+```
+
+The project was tested across desktop and mobile viewports.
+
+Additional verification details and integration limitations are documented in `VERIFICATION.md`.
+
+---
+
+## Cloud Deployment
+
+SupplyChain 360 is deployed through Render using GitHub-based continuous deployment and an infrastructure configuration defined in `render.yaml`.
+
+### Deployment Features
+
+- Cloud-hosted Flask application
+- Automated builds from GitHub
+- Environment-based configuration
+- Health check endpoint
+- Automatic synthetic dataset generation
+- Public read-only demonstration mode
+
+**Live Application:** [https://supplychain-360.onrender.com](https://supplychain-360.onrender.com)
+
+For deployment instructions, refer to [DEPLOY_RENDER.md](DEPLOY_RENDER.md).
+
+The public deployment supports dashboards, analytics, SQL reports and CSV exports. Data ingestion and simulation operations are available in local mode.
+
+---
+
+## Current Scope and Future Enhancements
+
+The current implementation provides a working batch data engineering and analytics platform using synthetic business data.
+
+Potential future enhancements include:
+
+- Fully managed cloud data warehouses
+- Real-time streaming with Apache Kafka
+- Apache Airflow pipeline orchestration
+- Predictive inventory and demand forecasting
+- Automated anomaly detection
+- Persistent cloud database integration
+- Role-based access control
+- Advanced data governance and cataloguing
+- Expanded natural-language analytics
+
+---
+
+## Conclusion
+
+SupplyChain 360 demonstrates how data engineering can transform raw operational data into reliable, centralized and actionable business intelligence.
+
+By combining automated ETL, dimensional warehousing, SQL analytics, PySpark batch processing and interactive visualization, the platform provides an end-to-end foundation for modern data-driven supply chain management.
